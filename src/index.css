@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased bg-[#FAF7F9] text-slate-900;
+  }
+}
+
+/* Custom styles for ticket tear effect */
+.ticket-edge {
+  background-image: radial-gradient(circle at 0 50%, transparent 10px, white 11px);
+}
+
+.ticket-edge-right {
+  background-image: radial-gradient(circle at 100% 50%, transparent 10px, white 11px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FCE7F3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9B175B;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7E004B;
+}
+
+/* Print styles for Walk-in Kiosk paper slip */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-slip, #printable-slip * {
+    visibility: visible;
+  }
+  #printable-slip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    margin: 0;
+    padding: 10px;
+    box-shadow: none !important;
+  }
+}
